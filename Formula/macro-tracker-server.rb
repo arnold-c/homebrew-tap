@@ -4,28 +4,28 @@
 class MacroTrackerServer < Formula
   desc "Self-hosted food, macro and weight tracker server"
   homepage "https://github.com/arnold-c/macrotracker"
-  version "0.1.1"
+  version "0.1.2"
   license "MIT"
 
   on_macos do
     on_arm do
       url "https://github.com/arnold-c/macrotracker/releases/download/v#{version}/macro-tracker-server-#{version}-darwin-arm64.tar.gz"
-      sha256 "1f01b02bcd47f5706d2c3fca5c3930b45e3f2610c4c5d9363e1b9bf6559001f6"
+      sha256 "747129c8eca833f97db9b2ad96ef022d1cde5d3bd002dcb13b9b04feb1feb868"
     end
     on_intel do
       url "https://github.com/arnold-c/macrotracker/releases/download/v#{version}/macro-tracker-server-#{version}-darwin-x64.tar.gz"
-      sha256 "105daf2a6abb7c072b09eb415b8d0f66657067ec028f6349e9a875e7a417e9b3"
+      sha256 "71943cf1d1638f7c22e2ca244fab097947b58799c982328b864b4bf444d65c82"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/arnold-c/macrotracker/releases/download/v#{version}/macro-tracker-server-#{version}-linux-arm64.tar.gz"
-      sha256 "d138cb6c1fb14a7a7b72561394f370c03d17e91db046b6e7d4118c9c4176e110"
+      sha256 "3438af78e2a9f576213013165e74a278e2b0707ed935ea63d3e8c88bd5c4c63e"
     end
     on_intel do
       url "https://github.com/arnold-c/macrotracker/releases/download/v#{version}/macro-tracker-server-#{version}-linux-x64.tar.gz"
-      sha256 "7da7bb88f36c050d42e607e199a4c4af00f94603334f6a5968f07ad074640465"
+      sha256 "a8e5cc6215a29878db7ffee99dc82cb1ce96b65568e9a9c191d2bc32acad84dd"
     end
   end
 
