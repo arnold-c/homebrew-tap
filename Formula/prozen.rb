@@ -12,24 +12,24 @@ class Prozen < Formula
   on_macos do
     on_arm do
       url "https://github.com/arnold-c/prozen/releases/download/v0.1.2/prozen-darwin-arm64.tar.gz"
-      sha256 "a1b8da6e74a0104d1d1e8a1c2148c52f8e0411470fa327f8e12829d430cbe0f1"
+      sha256 "ff9931c4de9bcbabf366170140bc320852ef78acf13bcd3e3353930e0e3126a5"
     end
 
     on_intel do
       url "https://github.com/arnold-c/prozen/releases/download/v0.1.2/prozen-darwin-x64.tar.gz"
-      sha256 "965332348cc4ed201e016d93202658b1797a6fb3c0ea041ea3d21b23ea6d86ac"
+      sha256 "b9db8532ce8593dcab5405d03dba48e1ee3761784a0599793af65ce3a6c9686c"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/arnold-c/prozen/releases/download/v0.1.2/prozen-linux-arm64.tar.gz"
-      sha256 "6a990b35b1ab1d844747b0cbe210907b7d75506476debc8985945a3f5195f5ac"
+      sha256 "71eaf397e4a3c73fb490d1b7dc3ad16435cd3d3835d660a4b5e19f6f4b0f3af2"
     end
 
     on_intel do
       url "https://github.com/arnold-c/prozen/releases/download/v0.1.2/prozen-linux-x64.tar.gz"
-      sha256 "780daac4d30a5bc9cb058f105319f83fcdb44307ae1db02ab2fe4433bb71d87a"
+      sha256 "1948f5d1d0b9c51527ed7848f6befa59646e8ae5c347727c8f76c013def45ffd"
     end
   end
 
