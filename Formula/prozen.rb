@@ -1,7 +1,7 @@
 class Prozen < Formula
   desc "Keystroke-level live prose previewer and collaboration tool for Quarto HTML"
   homepage "https://prozen-docs.callumarnold.com"
-  version "0.1.0"
+  version "0.1.2"
   license "MIT"
 
   livecheck do
@@ -11,25 +11,25 @@ class Prozen < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/arnold-c/prozen/releases/download/v0.1.0/prozen-darwin-arm64.tar.gz"
-      sha256 "ca650135750bd3baf09b1d46198eb401f21d9e690e5c4e1fecb501c88025e228"
+      url "https://github.com/arnold-c/prozen/releases/download/v0.1.2/prozen-darwin-arm64.tar.gz"
+      sha256 "a1b8da6e74a0104d1d1e8a1c2148c52f8e0411470fa327f8e12829d430cbe0f1"
     end
 
     on_intel do
-      url "https://github.com/arnold-c/prozen/releases/download/v0.1.0/prozen-darwin-x64.tar.gz"
-      sha256 "650107daa7a67463de2a79024ef3b27f1918b0370a15e1bdd11beb6cfcf382f6"
+      url "https://github.com/arnold-c/prozen/releases/download/v0.1.2/prozen-darwin-x64.tar.gz"
+      sha256 "965332348cc4ed201e016d93202658b1797a6fb3c0ea041ea3d21b23ea6d86ac"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/arnold-c/prozen/releases/download/v0.1.0/prozen-linux-arm64.tar.gz"
-      sha256 "a5a286d2c819415e2fa55982ac424e486fd64609e95b726858419ad24ca63c57"
+      url "https://github.com/arnold-c/prozen/releases/download/v0.1.2/prozen-linux-arm64.tar.gz"
+      sha256 "6a990b35b1ab1d844747b0cbe210907b7d75506476debc8985945a3f5195f5ac"
     end
 
     on_intel do
-      url "https://github.com/arnold-c/prozen/releases/download/v0.1.0/prozen-linux-x64.tar.gz"
-      sha256 "a489bd8e3720cb7e64544f850dbf5874bffc7731674a41e5bb922f1f35c97b3a"
+      url "https://github.com/arnold-c/prozen/releases/download/v0.1.2/prozen-linux-x64.tar.gz"
+      sha256 "780daac4d30a5bc9cb058f105319f83fcdb44307ae1db02ab2fe4433bb71d87a"
     end
   end
 
