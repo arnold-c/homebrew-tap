@@ -4,9 +4,9 @@
 class HarrierServer < Formula
   desc "Serves a Harrier training library and its UI to your other computers"
   homepage "https://harrier.callumarnold.com/server/running-a-server/"
-  url "https://github.com/arnold-c/Harrier/releases/download/v0.2.0/harrier-server-0.2.0-macos-universal.tar.gz"
-  version "0.2.0"
-  sha256 "35b1c409c6360e867518c1f3c30394b827d0fd0c303cbb8094015f52be6fdfbf"
+  url "https://github.com/arnold-c/Harrier/releases/download/v0.2.1/harrier-server-0.2.1-macos-universal.tar.gz"
+  version "0.2.1"
+  sha256 "9620e31cc41b8fb498ead07c4009143e0ca5c582e63db6cf3b39f4607e9b1ba9"
   license "GPL-3.0-or-later"
 
   livecheck do
