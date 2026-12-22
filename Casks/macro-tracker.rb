@@ -2,8 +2,8 @@
 # arnold-c/macrotracker by .github/workflows/release.yml, which fills in
 # the version, checksum and repository. Edit the template.
 cask "macro-tracker" do
-  version "0.1.3"
-  sha256 "4fe8f02cc6915c938b9359dc3124737967b9c2c80b64c270649dd91fca4f8f60"
+  version "0.1.4"
+  sha256 "10362ca492d4e2b7ab79e32fc0aa8f35a30633a0ccbdc5eab5a031bc38e1bff1"
 
   url "https://github.com/arnold-c/macrotracker/releases/download/v#{version}/macro-tracker-#{version}-universal.dmg"
   name "Macro Tracker"

@@ -4,28 +4,28 @@
 class MacroTrackerServer < Formula
   desc "Self-hosted food, macro and weight tracker server"
   homepage "https://github.com/arnold-c/macrotracker"
-  version "0.1.3"
+  version "0.1.4"
   license "MIT"
 
   on_macos do
     on_arm do
       url "https://github.com/arnold-c/macrotracker/releases/download/v#{version}/macro-tracker-server-#{version}-darwin-arm64.tar.gz"
-      sha256 "d97f73f9319d27479c39e69c880ceee9c7ada6c6bb7c8c65c78699ca59e80df9"
+      sha256 "af1809e902b6ae18558d546d3039629882eed336556b7cdd8fa7080857251e49"
     end
     on_intel do
       url "https://github.com/arnold-c/macrotracker/releases/download/v#{version}/macro-tracker-server-#{version}-darwin-x64.tar.gz"
-      sha256 "88e7126bde02db38159740c9472eec175fad3fa0c7b74eb6add8bbe7e284f1c1"
+      sha256 "d960690845e2fae761c85f0585da34aa06c383ec59bbd7da39212c8d1c8ac017"
     end
   end
 
   on_linux do
     on_arm do
       url "https://github.com/arnold-c/macrotracker/releases/download/v#{version}/macro-tracker-server-#{version}-linux-arm64.tar.gz"
-      sha256 "b160f339c52c9581be851abc436fab4dfc12b8e7f3929348ea3415d5b9d47d80"
+      sha256 "9eaa71984a0c8b07053bb0dc0d76a496ba2c840465a7ba9cb63410676512b46d"
     end
     on_intel do
       url "https://github.com/arnold-c/macrotracker/releases/download/v#{version}/macro-tracker-server-#{version}-linux-x64.tar.gz"
-      sha256 "2cce8103bbb5ed973abcdd5bd111e0bf89186ef23bf45729143285f4e0357707"
+      sha256 "fea9320e45d93b66dedb540461c2179dbd855af20ae91cfad14978b60401efbd"
     end
   end
 
@@ -37,7 +37,10 @@ class MacroTrackerServer < Formula
   def install
     bin.install "tracker-server", "tracker-import"
     # Loads the settings file, then runs the server (or a maintenance
-    # command such as `backup`) from the data directory.
+    # command such as `backup`) from the data directory. An executable
+    # launch hook, if present, starts the server so that it can add
+    # secrets from a password manager or keychain; it must end with
+    # `exec "$@"`. Maintenance commands bypass it.
     (bin/"macro-tracker-server").write <<~SH
       #!/bin/sh
       set -eu
@@ -51,6 +54,14 @@ class MacroTrackerServer < Formula
       set +a
       mkdir -p "#{var}/macro-tracker"
       cd "#{var}/macro-tracker"
+      launch="${MACRO_TRACKER_LAUNCH:-#{etc}/macro-tracker/launch}"
+      if [ "$#" -eq 0 ] && { [ -n "${MACRO_TRACKER_LAUNCH:-}" ] || [ -e "$launch" ]; }; then
+        if [ ! -x "$launch" ]; then
+          echo "macro-tracker-server: cannot run launch hook $launch" >&2
+          exit 1
+        fi
+        exec "$launch" "#{opt_bin}/tracker-server"
+      fi
       exec "#{opt_bin}/tracker-server" "$@"
     SH
     chmod 0755, bin/"macro-tracker-server"
@@ -97,6 +108,10 @@ class MacroTrackerServer < Formula
       It listens on 127.0.0.1:3000. Put HTTPS in front of it, for example:
         tailscale serve --bg 3000
 
+      To take secrets from a password manager or the keychain instead of
+      server.env, add an executable launch hook that ends with exec "$@":
+        #{etc}/macro-tracker/launch
+
       Data: #{var}/macro-tracker
       Log:  #{var}/log/macro-tracker-server.log
       Food catalogue: tracker-import catalogue (see the install guide).
@@ -107,6 +122,8 @@ class MacroTrackerServer < Formula
     run opt_bin/"macro-tracker-server"
     keep_alive true
     working_dir var/"macro-tracker"
+    # Lets a launch hook find Homebrew-installed tools.
+    environment_variables PATH: std_service_path_env
     log_path var/"log/macro-tracker-server.log"
     error_log_path var/"log/macro-tracker-server.log"
   end
