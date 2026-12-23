@@ -4,9 +4,9 @@
 class HarrierServer < Formula
   desc "Serves a Harrier training library and its UI to your other computers"
   homepage "https://harrier.callumarnold.com/server/running-a-server/"
-  url "https://github.com/arnold-c/Harrier/releases/download/v0.2.2/harrier-server-0.2.2-macos-universal.tar.gz"
-  version "0.2.2"
-  sha256 "70b7c74afe95d84a93e7fd9f92679ec0a272464074b0b5bb442f6481879de5cd"
+  url "https://github.com/arnold-c/Harrier/releases/download/v0.3.0/harrier-server-0.3.0-macos-universal.tar.gz"
+  version "0.3.0"
+  sha256 "5342dbf86efdd39071e54fa401790b9c94e28488d7b3efd9e17f9e68dcabb1fa"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -14,7 +14,7 @@ class HarrierServer < Formula
     strategy :github_latest
   end
 
-  depends_on :macos
+  depends_on macos: ">= :monterey"
 
   def install
     bin.install "harrier-server"

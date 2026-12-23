@@ -2,8 +2,8 @@
 # by .github/workflows/release.yml, which fills in the version, checksum
 # and repository. Edit the template, not the tap's copy.
 cask "harrier" do
-  version "0.2.2"
-  sha256 "af1bc7d017f128711dfd9a0a8ef873e6006bfa57287dc5cd80f348be2c9d76ad"
+  version "0.3.0"
+  sha256 "f1dcad48be5e906d4734abdb8c4c75947cf216d6e6a2fd2f40d1f0514055d5c8"
 
   url "https://github.com/arnold-c/Harrier/releases/download/v#{version}/Harrier-#{version}-universal.dmg"
   name "Harrier"
