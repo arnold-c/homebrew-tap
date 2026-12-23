@@ -4,9 +4,9 @@
 class HarrierServer < Formula
   desc "Serves a Harrier training library and its UI to your other computers"
   homepage "https://harrier.callumarnold.com/server/running-a-server/"
-  url "https://github.com/arnold-c/Harrier/releases/download/v0.4.2/harrier-server-0.4.2-macos-universal.tar.gz"
-  version "0.4.2"
-  sha256 "c69db6bfcd60954802e6f4fd5fcb43c514e0375917e12ce0aedafe017bf9e4d2"
+  url "https://github.com/arnold-c/Harrier/releases/download/v0.5.0/harrier-server-0.5.0-macos-universal.tar.gz"
+  version "0.5.0"
+  sha256 "551a8d6d5c75d6c3aaae7281beb7023bb864226145989343e9d9c9b82122ec09"
   license "GPL-3.0-or-later"
 
   livecheck do
@@ -59,6 +59,24 @@ class HarrierServer < Formula
       # prints or your Caddy site. Several are separated by commas.
       # http://127.0.0.1:3100 (this Mac) is always allowed.
       # HARRIER_ORIGIN=https://your-mac.your-tailnet.ts.net
+
+      # The folders the backup folder set in Settings -> Library may be in,
+      # in full. Several are separated by commas. Without any, any folder
+      # may be set from the web.
+      # HARRIER_BACKUP_ROOTS=/Users/you/Backups/Harrier
+
+      # When to back up into the backup folder, as a cron schedule in this
+      # Mac's time (minute hour day month weekday), and whether to back up
+      # each time a client closes. Each one set here wins over its setting
+      # in Settings -> Library, which is kept but not used, and applies
+      # again once removed here. Keep the quotes: the file is read by sh.
+      # HARRIER_BACKUP_SCHEDULE="0 3 * * *"
+      # HARRIER_BACKUP_ON_CLOSE=true
+
+      # How many backups to keep: after each backup, the oldest beyond this
+      # many (of those Harrier made) are deleted. 0 keeps them all. Wins
+      # over the setting, as above.
+      # HARRIER_BACKUP_KEEP=14
     EOS
   end
 
