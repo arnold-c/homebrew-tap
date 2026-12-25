@@ -2,8 +2,8 @@
 # by .github/workflows/release.yml, which fills in the version, checksum
 # and repository. Edit the template, not the tap's copy.
 cask "harrier" do
-  version "0.5.0"
-  sha256 "58dfd7a201d4f41670c59dc86d4fe9e829af3709c92c3543cf842f5abaec7733"
+  version "0.6.0"
+  sha256 "ad09580fd520f6a737d6c9cdad3709c48c24cb1459244c508958256ddf23ddb5"
 
   url "https://github.com/arnold-c/Harrier/releases/download/v#{version}/Harrier-#{version}-universal.dmg"
   name "Harrier"
@@ -18,6 +18,10 @@ cask "harrier" do
   # A bare symbol means this version or later; Homebrew deprecated the
   # ">= :monterey" string form.
   depends_on macos: :monterey
+
+  # The app updates itself (Check for Updates…), so `brew upgrade` leaves
+  # it alone unless given --greedy.
+  auto_updates true
 
   app "Harrier.app"
 
